@@ -1,0 +1,139 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Coastal Bay Area cleaning company design system.
+ * Sea-salt blues, warm sand tones, soft cream — never purple.
+ * All colors live in :root using oklch and are surfaced via @theme inline.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-deep: var(--primary-deep);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-sand: var(--sand);
+  --color-sand-deep: var(--sand-deep);
+  --color-sea: var(--sea);
+  --color-sea-soft: var(--sea-soft);
+  --color-sea-deep: var(--sea-deep);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.875rem;
+
+  /* Warm cream sand background, deep ocean ink for foreground */
+  --background: oklch(0.985 0.008 85);
+  --foreground: oklch(0.28 0.04 230);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.28 0.04 230);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.28 0.04 230);
+
+  /* Sea-salt blue primary */
+  --primary: oklch(0.55 0.07 230);
+  --primary-foreground: oklch(0.985 0.008 85);
+  --primary-deep: oklch(0.38 0.06 232);
+
+  /* Soft sand secondary */
+  --secondary: oklch(0.94 0.022 82);
+  --secondary-foreground: oklch(0.32 0.04 232);
+
+  --muted: oklch(0.95 0.012 80);
+  --muted-foreground: oklch(0.5 0.025 232);
+
+  --accent: oklch(0.92 0.04 220);
+  --accent-foreground: oklch(0.3 0.05 232);
+
+  /* Named coastal tokens */
+  --sand: oklch(0.95 0.022 82);
+  --sand-deep: oklch(0.86 0.045 78);
+  --sea: oklch(0.55 0.07 230);
+  --sea-soft: oklch(0.93 0.03 220);
+  --sea-deep: oklch(0.3 0.05 232);
+
+  --destructive: oklch(0.58 0.22 27);
+  --destructive-foreground: oklch(0.985 0.008 85);
+
+  --border: oklch(0.88 0.02 220);
+  --input: oklch(0.88 0.02 220);
+  --ring: oklch(0.55 0.07 230);
+}
+
+.dark {
+  --background: oklch(0.22 0.04 232);
+  --foreground: oklch(0.96 0.012 85);
+  --card: oklch(0.27 0.04 232);
+  --card-foreground: oklch(0.96 0.012 85);
+  --popover: oklch(0.27 0.04 232);
+  --popover-foreground: oklch(0.96 0.012 85);
+  --primary: oklch(0.78 0.06 220);
+  --primary-foreground: oklch(0.22 0.04 232);
+  --primary-deep: oklch(0.85 0.04 220);
+  --secondary: oklch(0.32 0.04 232);
+  --secondary-foreground: oklch(0.96 0.012 85);
+  --muted: oklch(0.32 0.04 232);
+  --muted-foreground: oklch(0.75 0.025 220);
+  --accent: oklch(0.34 0.05 232);
+  --accent-foreground: oklch(0.96 0.012 85);
+  --sand: oklch(0.32 0.04 232);
+  --sand-deep: oklch(0.4 0.045 232);
+  --sea: oklch(0.7 0.08 220);
+  --sea-soft: oklch(0.34 0.05 232);
+  --sea-deep: oklch(0.96 0.012 85);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.7 0.08 220);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.01em;
+  }
+}

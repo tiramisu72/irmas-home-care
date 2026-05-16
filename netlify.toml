@@ -1,0 +1,29 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Serve index.html for all client-side routes (SPA fallback)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Route API calls to Netlify Functions
+[[redirects]]
+  from = "/api/public/send-booking-email"
+  to = "/.netlify/functions/send-booking-email"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/public/send-hiring-email"
+  to = "/.netlify/functions/send-hiring-email"
+  status = 200
+  force = true
+
+[functions]
+  node_bundler = "esbuild"
